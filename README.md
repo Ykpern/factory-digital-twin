@@ -8,20 +8,25 @@ A two-stage production line can be studied through the relationship between inco
 
 The core factory simulator replays arrivals through two stages. Its scenario compares capacity configurations. The independent flow model updates stage queues at each tick, records backlog and completion and compares configurations by throughput followed by peak work in progress.
 
+### Two-stage production queue replay
+
+The discrete model moves work through each stage subject to capacity, tracks unfinished work and ranks supplied configurations by throughput and peak backlog.
+
 ```mermaid
 flowchart TD
-    A["Arrivals and stage capacities"]
-    B["Simulate production queues"]
-    C["Compare throughput and WIP"]
-    D["Capacity scenario report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Arrivals and stage capacities"] --> B["Initialize stage queues and finished count"]
+    B --> C{"Another arrival tick?"}
+    C -->|Yes| D["Add arriving units to stage A"]
+    D --> E["Move up to stage A capacity into B"]
+    E --> F["Complete up to stage B capacity"]
+    F --> G["Update stage queues and finished total"]
+    G --> H["Record WIP and peak WIP"]
+    H --> C
+    C -->|No| I["Save scenario throughput and pending units"]
+    I --> J{"Other capacity scenarios?"}
+    J -->|Yes| B
+    J -->|No| K["Rank by finished units then lower peak WIP"]
 ```
-
-The two branches use the same input. `capacity_search.py` contributes its own findings to the report assembled by `production_scenarios.py`, so the results can be inspected side by side.
 
 ## Getting started
 

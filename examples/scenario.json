@@ -1,0 +1,21 @@
+{
+  "arrivals": [
+    4,
+    4,
+    0,
+    0,
+    0
+  ],
+  "scenarios": [
+    {
+      "id": "slow",
+      "stage_a": 2,
+      "stage_b": 1
+    },
+    {
+      "id": "fast",
+      "stage_a": 4,
+      "stage_b": 4
+    }
+  ]
+}
